@@ -1,0 +1,56 @@
+package DatePicker;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class DatePicker2 {
+
+	public static void main(String[] args) {
+	WebDriver driver = new ChromeDriver();
+	driver.get("https://jqueryui.com/datepicker/");
+	driver.manage().window().maximize();
+	
+	driver.switchTo().frame(driver.findElement(By.className("demo-frame")));
+	
+	driver.findElement(By.id("datepicker")).click();
+	List<WebElement> alldates = driver.findElements(By.xpath("//table[contains(@class,'ui-datepicker-calendar')]//tr//td//a"));
+	System.out.println("Print all dates:"+alldates);
+	
+	for(WebElement caldates:alldates)
+	{
+		String dates = caldates.getText();
+		System.out.println(dates);
+		if(dates.equalsIgnoreCase("29"))
+		{
+			caldates.click();
+			break;
+			}
+
+
+//div[@class='react-datepicker__input-container']//input[@class='react-datepicker-ignore-onclickoutside']
+		
+	}
+	
+	String actualdate = driver.findElement(By.id("datepicker")).getAttribute("value");
+	System.out.println("Print the date:"+actualdate);
+	
+	SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy");
+	String expectedDate = formatter.format(new Date());
+	
+	if(actualdate.equals(expectedDate))
+	{
+		System.out.println("Date verification passed"+actualdate);
+	}else {
+		System.out.println("Expected: "+actualdate+ "| Actual :" +actualdate);
+	}
+	
+
+	}
+
+}
